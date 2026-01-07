@@ -1,0 +1,69 @@
+{
+  "name": "node-red-contrib-db-storage",
+  "version": "0.2.0",
+  "description": "Node-RED storage plugin with support for MongoDB, PostgreSQL, and other databases",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --coverage --testPathIgnorePatterns=integration",
+    "test:unit": "jest --coverage --testPathIgnorePatterns=integration",
+    "test:integration": "jest --testMatch='**/*.integration.test.js' --runInBand",
+    "test:integration:mongo": "TEST_DATABASES=mongodb jest --testMatch='**/*.integration.test.js' --runInBand",
+    "test:integration:postgres": "TEST_DATABASES=postgres jest --testMatch='**/*.integration.test.js' --runInBand",
+    "test:all": "npm run test:unit && npm run test:integration",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/srmurali002/node-red-contrib-db-storage.git"
+  },
+  "keywords": [
+    "node-red",
+    "storage",
+    "mongodb",
+    "postgres",
+    "postgresql",
+    "database"
+  ],
+  "author": "srmurali002",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/srmurali002/node-red-contrib-db-storage/issues"
+  },
+  "homepage": "https://github.com/srmurali002/node-red-contrib-db-storage#readme",
+  "engines": {
+    "node": ">=10.0.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "mongodb": "^3.4.1",
+    "mysql2": "^3.15.3"
+  },
+  "optionalDependencies": {
+    "pg": "^8.11.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "peerDependencies": {
+    "pg": "^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "pg": {
+      "optional": true
+    }
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "*.js",
+      "adapters/**/*.js",
+      "!jest.config.js"
+    ],
+    "testMatch": [
+      "**/*.test.js"
+    ]
+  }
+}
