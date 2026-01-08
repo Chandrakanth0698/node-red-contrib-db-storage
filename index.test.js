@@ -205,67 +205,70 @@ describe('Storage Module', () => {
 
     describe('getCredentials', () => {
       it('should call findAll with credentials collection', async () => {
-        const mockCreds = [{ node: 'node1', creds: {} }];
+        const mockInfo = { node: 'node1', creds: {} };
+        const mockCreds = [mockInfo];
         _mockAdapter.findAll.mockResolvedValue(mockCreds);
 
         const result = await storageModule.getCredentials();
 
         expect(_mockAdapter.findAll).toHaveBeenCalledWith('nodered-credentials');
-        expect(result).toEqual(mockCreds);
+        expect(result).toEqual(mockInfo);
       });
     });
 
     describe('saveCredentials', () => {
       it('should call saveAll with credentials collection and data', async () => {
-        const credentials = [{ node: 'node1', creds: {} }];
+        const credentials = { node: 'node1', creds: {} };
 
         await storageModule.saveCredentials(credentials);
 
-        expect(_mockAdapter.saveAll).toHaveBeenCalledWith('nodered-credentials', credentials);
+        expect(_mockAdapter.saveAll).toHaveBeenCalledWith('nodered-credentials', [credentials]);
       });
     });
 
     describe('getSettings', () => {
       it('should call findAll with settings collection', async () => {
-        const mockSettings = [{ key: 'value' }];
+        const mockSettingObj = { key: 'value' };
+        const mockSettings = [mockSettingObj];
         _mockAdapter.findAll.mockResolvedValue(mockSettings);
 
         const result = await storageModule.getSettings();
 
         expect(_mockAdapter.findAll).toHaveBeenCalledWith('nodered-settings');
-        expect(result).toEqual(mockSettings);
+        expect(result).toEqual(mockSettingObj);
       });
     });
 
     describe('saveSettings', () => {
       it('should call saveAll with settings collection and data', async () => {
-        const settings = [{ key: 'value' }];
+        const settings = { key: 'value' };
 
         await storageModule.saveSettings(settings);
 
-        expect(_mockAdapter.saveAll).toHaveBeenCalledWith('nodered-settings', settings);
+        expect(_mockAdapter.saveAll).toHaveBeenCalledWith('nodered-settings', [settings]);
       });
     });
 
     describe('getSessions', () => {
       it('should call findAll with sessions collection', async () => {
-        const mockSessions = [{ session: 'data' }];
+        const mockSessionObj = { session: 'data' };
+        const mockSessions = [mockSessionObj];
         _mockAdapter.findAll.mockResolvedValue(mockSessions);
 
         const result = await storageModule.getSessions();
 
         expect(_mockAdapter.findAll).toHaveBeenCalledWith('nodered-sessions');
-        expect(result).toEqual(mockSessions);
+        expect(result).toEqual(mockSessionObj);
       });
     });
 
     describe('saveSessions', () => {
       it('should call saveAll with sessions collection and data', async () => {
-        const sessions = [{ session: 'data' }];
+        const sessions = { session: 'data' };
 
         await storageModule.saveSessions(sessions);
 
-        expect(_mockAdapter.saveAll).toHaveBeenCalledWith('nodered-sessions', sessions);
+        expect(_mockAdapter.saveAll).toHaveBeenCalledWith('nodered-sessions', [sessions]);
       });
     });
 
